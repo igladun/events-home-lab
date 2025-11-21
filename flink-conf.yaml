@@ -1,0 +1,25 @@
+jobmanager.rpc.address: flink-jobmanager
+jobmanager.rpc.port: 6123
+jobmanager.memory.process.size: 1600m
+
+taskmanager.numberOfTaskSlots: 4
+taskmanager.memory.process.size: 1728m
+taskmanager.memory.flink.size: 1280m
+
+parallelism.default: 1
+
+state.backend: filesystem
+state.checkpoints.dir: file:///opt/flink/data/checkpoints
+state.savepoints.dir: file:///opt/flink/data/savepoints
+execution.checkpointing.interval: 60000
+
+restart-strategy: fixed-delay
+restart-strategy.fixed-delay.attempts: 3
+restart-strategy.fixed-delay.delay: 10s
+
+web.submit.enable: true
+web.cancel.enable: true
+
+
+
+
