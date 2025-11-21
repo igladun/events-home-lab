@@ -1,0 +1,18 @@
+.idea/
+*.iml
+
+# MacOS
+.DS_Store
+
+# Maven / Java build artifacts
+target/
+*.class
+
+# Local jars directory used for Flink
+jars/
+
+# Logs and temp files
+*.log
+*.tmp
+
+

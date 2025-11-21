@@ -1,0 +1,19 @@
+{
+  "type": "record",
+  "name": "OrderEnriched",
+  "namespace": "com.example.streamlab",
+  "fields": [
+    { "name": "order_id", "type": "string" },
+    { "name": "customer_id", "type": "string" },
+    { "name": "status", "type": "string" },
+    { "name": "currency", "type": "string" },
+    { "name": "amount", "type": "double" },
+    { "name": "amount_eur", "type": "double" },
+    { "name": "event_time", "type": { "type": "long", "logicalType": "timestamp-millis" } },
+    { "name": "ingest_time", "type": { "type": "long", "logicalType": "timestamp-millis" } }
+  ]
+}
+
+
+
+

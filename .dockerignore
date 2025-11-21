@@ -1,0 +1,19 @@
+.git
+.gitignore
+
+# IDE/project files
+.idea/
+*.iml
+
+# Maven / Java build output
+target/
+
+# Local jars copied for Flink
+jars/
+
+# OS and editor noise
+.DS_Store
+*.log
+*.tmp
+
+
