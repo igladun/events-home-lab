@@ -9,9 +9,13 @@ taskmanager.memory.flink.size: 1280m
 parallelism.default: 1
 
 state.backend: filesystem
-state.checkpoints.dir: file:///opt/flink/data/checkpoints
-state.savepoints.dir: file:///opt/flink/data/savepoints
-execution.checkpointing.interval: 60000
+# Use a container-local tmp directory for checkpoints to avoid permission issues
+# with mounted volumes in this lab setup.
+state.checkpoints.dir: file:///tmp/flink-checkpoints
+state.savepoints.dir: file:///tmp/flink-savepoints
+# Disable periodic checkpoints for this lab to avoid filesystem permission issues
+# in local Docker volumes. You can re-enable with a non-zero interval if needed.
+# execution.checkpointing.interval: 60000
 
 restart-strategy: fixed-delay
 restart-strategy.fixed-delay.attempts: 3

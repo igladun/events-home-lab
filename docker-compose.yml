@@ -71,6 +71,9 @@ services:
         condition: service_healthy
     environment:
       FLINK_PROPERTIES: "jobmanager.rpc.address: flink-jobmanager"
+      KAFKA_BOOTSTRAP_SERVERS: "kafka:29092"
+      AWS_REGION: "eu-west-1"
+      DYNAMODB_ENDPOINT: "http://dynamodb-local:8000"
     volumes:
       - flink-data:/opt/flink/data
       - ./flink-conf.yaml:/opt/flink/conf/flink-conf.yaml:ro
@@ -94,6 +97,9 @@ services:
     command: taskmanager
     environment:
       FLINK_PROPERTIES: "jobmanager.rpc.address: flink-jobmanager"
+      KAFKA_BOOTSTRAP_SERVERS: "kafka:29092"
+      AWS_REGION: "eu-west-1"
+      DYNAMODB_ENDPOINT: "http://dynamodb-local:8000"
     volumes:
       - flink-data:/opt/flink/data
       - ./flink-conf.yaml:/opt/flink/conf/flink-conf.yaml:ro
