@@ -1,0 +1,39 @@
+flowchart LR
+  %% Nodes
+  P["Order producers<br/>(apps, scripts)"]
+
+  subgraph "Kafka & Schema Registry"
+    RQ["Topic: orders.raw<br/>(Avro OrderRaw)"]
+    EQ["Topic: orders.enriched<br/>(Avro OrderEnriched)"]
+  end
+
+  subgraph "Flink Orders Job"
+    S1["Source: Kafka consumer<br/>orders.raw (JSON)"]
+    T1["Map: JsonOrderTransforms<br/>adds amount_eur, ingest_time"]
+    A1["Windowed agg per customer<br/>5-min window, sum(amount_eur)"]
+  end
+
+  subgraph "Storage & Analytics"
+    ICE["Iceberg table<br/>analytics.orders_enriched<br/>on MinIO (S3)"]
+    DDB["DynamoDB Local table<br/>customer_state<br/>(customer_id, total_amount_eur)"]
+  end
+
+  subgraph "Observability"
+    KUI["Kafka UI"]
+    PROM["Prometheus"]
+    GRAF["Grafana"]
+  end
+
+  %% Edges
+  P -->|"Order events"| RQ
+  RQ -->|"JSON / Avro"| S1
+  S1 --> T1
+  T1 -->|"enriched JSON"| EQ
+  T1 -. "planned analytics sink" .-> ICE
+  T1 --> A1
+  A1 -->|"upsert totals"| DDB
+  RQ -->|"inspect messages"| KUI
+  EQ -->|"inspect messages"| KUI
+  A1 --> PROM --> GRAF
+
+
