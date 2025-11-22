@@ -75,12 +75,21 @@ AWS-style infrastructure on LocalStack.
 
 7. (Optional) Initialize the Iceberg table via Flink SQL client:
 
-   ```bash
-   # Inside the jobmanager container:
-   docker exec -it streamlab-flink-jobmanager ./bin/sql-client.sh
-   # Then run:
-   > SOURCE /opt/flink/sql/init-iceberg.sql;
-   ```
+```bash
+# Inside the jobmanager container:
+docker exec -it streamlab-flink-jobmanager ./bin/sql-client.sh
+# Then run:
+> SOURCE /opt/flink/sql/init-iceberg.sql;
+```
+
+### Web UIs and dashboards
+
+- [Kafka UI](http://localhost:8080) – browse topics (`orders.raw`, `orders.enriched`), consumer groups, and messages.
+- [Flink Dashboard](http://localhost:8081) – manage and monitor Flink jobs; upload the job JAR here.
+- [MinIO Console](http://localhost:9001) – S3-compatible storage UI (default login `admin` / `password`).
+- [DynamoDB Local Shell](http://localhost:8000/shell/) – simple web console for inspecting the `customer_state` table.
+- [Prometheus UI](http://localhost:9090) – query metrics and explore targets.
+- [Grafana](http://localhost:3000) – pre-provisioned dashboards (default login `admin` / `admin` unless changed).
 
 See the individual subfolders for more detailed instructions:
 
