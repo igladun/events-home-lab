@@ -204,6 +204,19 @@ services:
     networks:
       - stream-network
 
+  orders-producer:
+    build: ./python-producer
+    hostname: orders-producer
+    container_name: streamlab-orders-producer
+    depends_on:
+      kafka:
+        condition: service_healthy
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: "kafka:29092"
+      ORDERS_TOPIC: "orders.raw"
+    networks:
+      - stream-network
+
   kafka-ui:
     image: provectuslabs/kafka-ui:latest
     hostname: kafka-ui

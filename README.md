@@ -55,13 +55,25 @@ AWS-style infrastructure on LocalStack.
    - run AWS CLI from your host, or
    - use the `amazon/aws-cli` container as in `scripts/create-dynamodb-table.sh`.
 
+5. Start the Python orders producer (optional, for generating traffic):
+
+   ```bash
+   # From the repo root, after Kafka is healthy and topics are created:
+   docker compose up -d orders-producer
+   ```
+
+   This container runs a small Python app in `python-producer/` that:
+   - connects to Kafka at `kafka:29092`,
+   - generates dummy `OrderRaw` JSON events matching `schemas/order_raw.avsc`,
+   - publishes one order to the `orders.raw` topic every 5 seconds.
+
 6. Inspect Kafka topics and messages via Kafka UI:
 
    - Open `http://localhost:8080` in your browser.
    - Select the `local` cluster to browse topics (`orders.raw`, `orders.enriched`),
      partitions, consumer groups, and inspect individual messages.
 
-5. (Optional) Initialize the Iceberg table via Flink SQL client:
+7. (Optional) Initialize the Iceberg table via Flink SQL client:
 
    ```bash
    # Inside the jobmanager container:
@@ -79,6 +91,6 @@ See the individual subfolders for more detailed instructions:
 - `terraform/` – optional LocalStack Terraform configuration
 - `grafana/` – optional basic observability setup
 - `prometheus/` – basic Prometheus config (extend with real scrape targets)
-- `sql/` – Flink SQL scripts (e.g. Iceberg table initialization)
+- `sql` – Flink SQL scripts (e.g. Iceberg table initialization)
 
 
