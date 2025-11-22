@@ -7,12 +7,15 @@ set -euo pipefail
 ENDPOINT_URL="${ENDPOINT_URL:-http://dynamodb-local:8000}"
 TABLE_NAME="${TABLE_NAME:-customer_state}"
 AWS_CLI_IMAGE="${AWS_CLI_IMAGE:-amazon/aws-cli:2.17.59}"
-NETWORK="${NETWORK:-home_lab_stream-network}"
+NETWORK="${NETWORK:-events-home-lab_stream-network}"
 
 echo "Creating DynamoDB table ${TABLE_NAME} on ${ENDPOINT_URL} via container ${AWS_CLI_IMAGE} (network ${NETWORK})..."
 
 docker run --rm \
   --network "${NETWORK}" \
+  -e AWS_REGION="us-east-1" \
+  -e AWS_ACCESS_KEY_ID="test" \
+  -e AWS_SECRET_ACCESS_KEY="test" \
   "${AWS_CLI_IMAGE}" \
   dynamodb create-table \
   --endpoint-url "${ENDPOINT_URL}" \
@@ -24,6 +27,9 @@ docker run --rm \
 echo "Listing tables:"
 docker run --rm \
   --network "${NETWORK}" \
+  -e AWS_REGION="us-east-1" \
+  -e AWS_ACCESS_KEY_ID="test" \
+  -e AWS_SECRET_ACCESS_KEY="test" \
   "${AWS_CLI_IMAGE}" \
   dynamodb list-tables --endpoint-url "${ENDPOINT_URL}"
 
