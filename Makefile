@@ -47,15 +47,6 @@ status:
 	@echo "  Grafana:       http://localhost:3000"
 	@echo "  Prometheus:    http://localhost:9090"
 
-# Show service URLs
-urls:
-	@echo "Service URLs:"
-	@echo "  Kafka UI:      http://localhost:8080"
-	@echo "  Flink:         http://localhost:8081"
-	@echo "  MinIO:         http://localhost:9001  (admin/password)"
-	@echo "  Grafana:       http://localhost:3000  (admin/admin)"
-	@echo "  Prometheus:    http://localhost:9090"
-
 # Build the Flink job JAR using Maven container
 build-flink:
 	@echo "Building Flink job JAR..."
