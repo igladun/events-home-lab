@@ -30,8 +30,21 @@ Topics are divided into **partitions** for parallelism. Each partition is an ord
 - **Consumers** read records from topics
 - **Consumer Groups** allow multiple consumers to share the workload, with each partition assigned to one consumer in the group
 
+### Brokers
+A **broker** is a single Kafka server process. A Kafka cluster is made up of one or more brokers:
+- **Brokers store partitions** for topics on disk and serve read/write requests from clients.
+- **Partitions are spread across brokers** so load and storage are distributed.
+- In a multi-broker cluster, partitions are typically **replicated** across brokers for fault tolerance.
+
+In this lab, you run a **single Kafka broker**, which is enough to learn the concepts, even though real production clusters usually have several brokers.
+
 ### KRaft Mode
 This lab uses Kafka in **KRaft mode** (Kafka Raft), which eliminates the need for ZooKeeper. The broker handles its own metadata management using the Raft consensus protocol.
+
+In modern production environments, **new Kafka clusters are typically deployed in KRaft mode**, and many companies are **migrating existing ZooKeeper-based clusters** to KRaft. KRaft stores all cluster metadata in an internal Raft log managed by a controller quorum, which:
+- Removes the operational burden of running a separate ZooKeeper ensemble
+- Gives Kafka a single, well-defined path for metadata consistency and controller failover
+- Is the **recommended architecture** for new Kafka deployments going forward
 
 ```yaml
 # From docker-compose.yml
@@ -111,7 +124,6 @@ docker exec streamlab-kafka kafka-consumer-groups \
 - [Apache Kafka Documentation](https://kafka.apache.org/documentation/)
 - [Kafka: The Definitive Guide (O'Reilly)](https://www.confluent.io/resources/kafka-the-definitive-guide/)
 - [KRaft Mode Overview](https://developer.confluent.io/learn/kraft/)
-- [Confluent Kafka Images](https://hub.docker.com/r/confluentinc/cp-kafka)
 
 ---
 
