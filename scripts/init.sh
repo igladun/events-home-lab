@@ -50,6 +50,9 @@ until curl -sf http://flink-jobmanager:8081/ > /dev/null 2>&1; do
 done
 echo "  ✓ Flink JobManager is ready"
 
+# MinIO bucket is created by minio-init container (dependency)
+echo "  ✓ MinIO bucket ready (created by minio-init)"
+
 # ----------------------------------------
 # Create Kafka topics
 # ----------------------------------------

@@ -111,17 +111,17 @@ orders.raw (Kafka)
 │   enrichOrder()         │  Add amount_eur, ingest_time
 └─────────────────────────┘
     │
-    ├──────────────────────────────────┐
-    ▼                                  ▼
-┌─────────────────────────┐    ┌─────────────────────────┐
-│ orders.enriched (Kafka) │    │  Aggregate by customer  │
-└─────────────────────────┘    │  (5-minute windows)     │
-                               └───────────┬─────────────┘
-                                           ▼
-                               ┌─────────────────────────┐
-                               │  DynamoDB (customer     │
-                               │  totals)                │
-                               └─────────────────────────┘
+    ├────────────────────┬───────────────────────────────┐
+    ▼                    ▼                               ▼
+┌──────────────┐  ┌─────────────────┐    ┌─────────────────────────┐
+│orders.enriched│  │  Iceberg Table  │    │  Aggregate by customer  │
+│   (Kafka)    │  │    (MinIO)      │    │  (5-minute windows)     │
+└──────────────┘  └─────────────────┘    └───────────┬─────────────┘
+                                                     ▼
+                                         ┌─────────────────────────┐
+                                         │  DynamoDB (customer     │
+                                         │  totals)                │
+                                         └─────────────────────────┘
 ```
 
 Key parts of the job:
@@ -137,6 +137,9 @@ DataStream<String> enrichedStream = rawStream
 // Sink 1: Write to Kafka
 enrichedStream.sinkTo(kafkaSink);
 
+// Sink 2: Write to Iceberg (MinIO) for analytics
+IcebergOrdersSink.addSink(enrichedStream, icebergCatalogUri, s3Endpoint);
+
 // Aggregation: Sum by customer in 5-minute windows
 DataStream<Tuple2<String, Double>> customerTotals = enrichedStream
     .map(JsonOrderTransforms::toCustomerAmount)
@@ -144,7 +147,7 @@ DataStream<Tuple2<String, Double>> customerTotals = enrichedStream
     .timeWindow(Time.minutes(5))          // 5-minute tumbling window
     .reduce((a, b) -> Tuple2.of(a.f0, a.f1 + b.f1));  // Sum amounts
 
-// Sink 2: Write aggregates to DynamoDB
+// Sink 3: Write aggregates to DynamoDB
 customerTotals.addSink(new CustomerStateDynamoDbSink("customer_state"));
 ```
 

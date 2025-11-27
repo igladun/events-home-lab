@@ -19,6 +19,7 @@ import java.util.Properties;
  * - Deserializes using Schema Registry to fetch the schema
  * - Enriches them with a derived EUR amount and ingest timestamp
  * - Writes enriched JSON to Kafka topic orders.enriched
+ * - Writes enriched orders to Iceberg table on MinIO for analytics
  * - Aggregates per-customer totals and writes to DynamoDB
  */
 public class OrdersJob {
@@ -28,6 +29,8 @@ public class OrdersJob {
 
         String bootstrapServers = System.getenv().getOrDefault("KAFKA_BOOTSTRAP_SERVERS", "kafka:29092");
         String schemaRegistryUrl = System.getenv().getOrDefault("SCHEMA_REGISTRY_URL", "http://schema-registry:8082");
+        String icebergCatalogUri = System.getenv().getOrDefault("ICEBERG_CATALOG_URI", "http://iceberg-rest:8181");
+        String s3Endpoint = System.getenv().getOrDefault("S3_ENDPOINT", "http://minio:9000");
 
         Properties kafkaProps = new Properties();
         kafkaProps.setProperty("bootstrap.servers", bootstrapServers);
@@ -64,6 +67,9 @@ public class OrdersJob {
         enrichedStream
                 .sinkTo(sink)
                 .name("orders-enriched-sink");
+
+        // Write enriched orders to Iceberg table on MinIO for analytics queries
+        IcebergOrdersSink.addSink(enrichedStream, icebergCatalogUri, s3Endpoint);
 
         // Simple per-customer total as a placeholder for DynamoDB sink
         DataStream<Tuple2<String, Double>> customerTotals =

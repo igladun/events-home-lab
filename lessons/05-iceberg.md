@@ -131,16 +131,34 @@ Flink Job ──▶ Iceberg Table ──▶ Parquet files in MinIO
                             Query engines (Flink SQL, Spark, Trino)
 ```
 
+The Flink job automatically creates the `analytics.orders_enriched` table and writes enriched orders as Parquet files to MinIO. No manual setup required!
+
 ## Explore It
 
-### Initialize the Table
+### Verify Data in MinIO
 
-Run the init script in Flink SQL:
+Once the pipeline is running, open the [MinIO Console](http://localhost:9001) (admin/password) and navigate to the `warehouse` bucket. You should see:
+
+```
+warehouse/
+├── analytics/
+│   └── orders_enriched/
+│       ├── metadata/
+│       │   ├── v1.metadata.json
+│       │   ├── snap-*.avro
+│       │   └── ...
+│       └── data/
+│           └── *.parquet
+```
+
+### Initialize the Catalog (for SQL queries)
+
+To query the data via Flink SQL, start the SQL client:
 ```bash
 docker exec -it streamlab-flink-jobmanager ./bin/sql-client.sh
 ```
 
-Then in the SQL client:
+Then initialize the catalog:
 ```sql
 SOURCE /opt/flink/sql/init-iceberg.sql;
 ```
@@ -174,6 +192,16 @@ curl http://localhost:8181/v1/config
 List namespaces (databases):
 ```bash
 curl http://localhost:8181/v1/namespaces
+```
+
+List tables in analytics namespace:
+```bash
+curl http://localhost:8181/v1/namespaces/analytics/tables
+```
+
+Get table metadata:
+```bash
+curl http://localhost:8181/v1/namespaces/analytics/tables/orders_enriched
 ```
 
 ### View Data in MinIO

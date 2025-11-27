@@ -50,7 +50,7 @@ flowchart LR
   P --> K
   K --> F
   F --> KE
-  F -.-> ICE
+  F --> ICE
   F --> DDB
 ```
 
@@ -60,8 +60,8 @@ flowchart LR
 2. **Schema Validation**: Schema Registry ensures messages follow the Avro schema
 3. **Stream Processing**: Flink consumes, enriches (adds EUR conversion, timestamps), and routes to:
    - **Kafka** (`orders.enriched`) for downstream consumers
+   - **Iceberg Tables** (on MinIO) for analytics - view in [MinIO Console](http://localhost:9001)
    - **DynamoDB** for real-time per-customer state aggregations
-   - **Iceberg Tables** (on MinIO) for analytics (optional)
 4. **Observability**: Prometheus + Grafana for metrics and dashboards
 
 ## Web UIs

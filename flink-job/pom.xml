@@ -33,10 +33,11 @@
     </dependency>
 
     <!-- AWS SDK v2 for DynamoDB Local sink -->
+    <!-- Using version 2.28.3 to match iceberg-aws-bundle 1.6.1 -->
     <dependency>
       <groupId>software.amazon.awssdk</groupId>
       <artifactId>dynamodb</artifactId>
-      <version>2.25.40</version>
+      <version>2.28.3</version>
     </dependency>
 
     <!-- Avro and Schema Registry for deserializing Avro messages -->
@@ -62,6 +63,56 @@
       <artifactId>jackson-databind</artifactId>
       <version>2.15.3</version>
     </dependency>
+
+    <!-- Flink Table API (for Iceberg RowData types) -->
+    <dependency>
+      <groupId>org.apache.flink</groupId>
+      <artifactId>flink-table-common</artifactId>
+      <version>${flink.version}</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- Iceberg Flink Runtime (includes Parquet, Avro support) -->
+    <!-- Using Flink 1.19 runtime which is compatible with Flink 1.20 -->
+    <dependency>
+      <groupId>org.apache.iceberg</groupId>
+      <artifactId>iceberg-flink-runtime-1.19</artifactId>
+      <version>1.6.1</version>
+    </dependency>
+
+    <!-- Iceberg AWS bundle for S3 support (includes all necessary AWS SDK classes) -->
+    <dependency>
+      <groupId>org.apache.iceberg</groupId>
+      <artifactId>iceberg-aws-bundle</artifactId>
+      <version>1.6.1</version>
+    </dependency>
+
+    <!-- Hadoop AWS for S3A filesystem (MinIO) -->
+    <dependency>
+      <groupId>org.apache.hadoop</groupId>
+      <artifactId>hadoop-aws</artifactId>
+      <version>3.3.4</version>
+      <exclusions>
+        <exclusion>
+          <groupId>com.amazonaws</groupId>
+          <artifactId>aws-java-sdk-bundle</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.hadoop</groupId>
+      <artifactId>hadoop-common</artifactId>
+      <version>3.3.4</version>
+      <exclusions>
+        <exclusion>
+          <groupId>org.slf4j</groupId>
+          <artifactId>slf4j-reload4j</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+
+    <!-- AWS SDK for S3 and STS provided by iceberg-aws-bundle -->
+    <!-- Removed explicit s3/sts dependencies to avoid version conflicts -->
   </dependencies>
 
   <repositories>

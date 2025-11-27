@@ -30,18 +30,18 @@ Congratulations on completing the lessons! Now let's see how all the pieces work
 │                    │         ┌───────────────┼───────────┤                      │
 │                    │         │               │           │                      │
 │                    │         ▼               ▼           │                      │
-│                    │  ┌───────────┐   ┌───────────┐      │                      │
-│                    │  │ Kafka     │   │ KeyBy +   │      │                      │
-│                    │  │ Sink      │   │ Window    │      │                      │
-│                    │  └─────┬─────┘   └─────┬─────┘      │                      │
-│                    │        │               │            │                      │
-│                    └────────┼───────────────┼────────────┘                      │
-│                             │               │                                    │
-│                             ▼               ▼                                    │
-│                    ┌──────────────┐  ┌──────────────┐                           │
-│                    │    Kafka     │  │   DynamoDB   │                           │
-│                    │orders.enriched│ │customer_state│                           │
-│                    └──────────────┘  └──────────────┘                           │
+│                    │  ┌───────────┐ ┌───────────┐ ┌───────────┐  │                │
+│                    │  │ Kafka     │ │ Iceberg   │ │ KeyBy +   │  │                │
+│                    │  │ Sink      │ │ Sink      │ │ Window    │  │                │
+│                    │  └─────┬─────┘ └─────┬─────┘ └─────┬─────┘  │                │
+│                    │        │             │             │        │                │
+│                    └────────┼─────────────┼─────────────┼────────┘                │
+│                             │             │             │                          │
+│                             ▼             ▼             ▼                          │
+│                    ┌──────────────┐ ┌──────────┐ ┌──────────────┐                 │
+│                    │    Kafka     │ │  MinIO   │ │   DynamoDB   │                 │
+│                    │orders.enriched│ │ Parquet │ │customer_state│                 │
+│                    └──────────────┘ └──────────┘ └──────────────┘                 │
 │                                                                                  │
 │  ┌─────────────────────── Storage Layer ──────────────────────┐                │
 │  │                                                             │                │
@@ -103,6 +103,9 @@ DataStream<String> enriched = raw.map(JsonOrderTransforms::enrichOrder);
 // Route to Kafka sink
 enriched.sinkTo(kafkaSink);
 
+// Write to Iceberg table on MinIO
+IcebergOrdersSink.addSink(enriched, icebergCatalogUri, s3Endpoint);
+
 // Aggregate by customer (5-minute windows)
 enriched
     .map(JsonOrderTransforms::toCustomerAmount)
@@ -118,15 +121,16 @@ enriched
 - Real-time feed for downstream consumers
 - Analytics, alerting, other microservices
 
+**Iceberg (on MinIO):**
+- Historical archive for analytics as Parquet files
+- SQL-queryable via Flink SQL, Spark, or Trino
+- Time-travel for auditing and debugging
+- View data files in MinIO Console: http://localhost:9001
+
 **DynamoDB (`customer_state`):**
 - Per-customer running totals
 - Low-latency serving queries
 - Updated every 5-minute window
-
-**Iceberg (on MinIO):**
-- Historical archive for analytics
-- SQL-queryable via Flink/Spark/Trino
-- Time-travel for auditing
 
 ## Running the Complete Pipeline
 
@@ -144,11 +148,9 @@ That's it! Everything starts automatically:
 - Submits the Flink job
 - Starts the event producer
 
-### Initialize Iceberg (Optional)
-```bash
-docker exec -it streamlab-flink-jobmanager ./bin/sql-client.sh
-# Then: SOURCE /opt/flink/sql/init-iceberg.sql;
-```
+### Iceberg Data (Automatic)
+
+The Flink job automatically writes enriched orders to an Iceberg table on MinIO. View the data files at [MinIO Console](http://localhost:9001) → `warehouse/analytics/orders_enriched/`.
 
 ### 6. Observe the Pipeline
 
@@ -157,12 +159,26 @@ docker exec -it streamlab-flink-jobmanager ./bin/sql-client.sh
 | Raw orders arriving | [Kafka UI](http://localhost:8080) → `orders.raw` |
 | Enriched orders | [Kafka UI](http://localhost:8080) → `orders.enriched` |
 | Flink job running | [Flink Dashboard](http://localhost:8081) |
+| Iceberg data files | [MinIO Console](http://localhost:9001) → `warehouse/analytics/orders_enriched/` |
 | Customer totals | DynamoDB scan (see below) |
-| Data files | [MinIO Console](http://localhost:9001) → `warehouse` bucket |
 | Metrics | [Prometheus](http://localhost:9090) |
 | Dashboards | [Grafana](http://localhost:3000) |
 
-### 7. Query Customer State
+### 7. Query Iceberg Data
+
+Start Flink SQL client and query the enriched orders:
+```bash
+docker exec -it streamlab-flink-jobmanager ./bin/sql-client.sh
+```
+
+```sql
+SOURCE /opt/flink/sql/init-iceberg.sql;
+SELECT * FROM orders_enriched LIMIT 10;
+SELECT customer_id, COUNT(*) as order_count, SUM(amount_eur) as total_eur
+FROM orders_enriched GROUP BY customer_id;
+```
+
+### 8. Query Customer State
 ```bash
 docker run --rm \
   --network streamlab-network \
