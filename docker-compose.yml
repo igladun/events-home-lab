@@ -105,6 +105,7 @@ services:
     environment:
       FLINK_PROPERTIES: "jobmanager.rpc.address: flink-jobmanager"
       KAFKA_BOOTSTRAP_SERVERS: "kafka:29092"
+      SCHEMA_REGISTRY_URL: "http://schema-registry:8082"
       AWS_REGION: "eu-west-1"
       DYNAMODB_ENDPOINT: "http://dynamodb-local:8000"
     volumes:
@@ -131,6 +132,7 @@ services:
     environment:
       FLINK_PROPERTIES: "jobmanager.rpc.address: flink-jobmanager"
       KAFKA_BOOTSTRAP_SERVERS: "kafka:29092"
+      SCHEMA_REGISTRY_URL: "http://schema-registry:8082"
       AWS_REGION: "eu-west-1"
       DYNAMODB_ENDPOINT: "http://dynamodb-local:8000"
     volumes:
@@ -317,6 +319,7 @@ services:
         condition: service_completed_successfully
     environment:
       KAFKA_BOOTSTRAP_SERVERS: "kafka:29092"
+      SCHEMA_REGISTRY_URL: "http://schema-registry:8082"
       ORDERS_TOPIC: "orders.raw"
     networks:
       - stream-network

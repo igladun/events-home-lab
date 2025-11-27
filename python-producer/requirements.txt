@@ -1,3 +1,2 @@
-confluent-kafka==2.4.0
-
-
+confluent-kafka[avro]==2.4.0
+fastavro==1.9.4

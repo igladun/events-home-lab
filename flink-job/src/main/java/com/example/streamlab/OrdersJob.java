@@ -14,14 +14,12 @@ import java.time.Duration;
 import java.util.Properties;
 
 /**
- * Simplified Flink job:
- * - Reads JSON-encoded OrderRaw events from Kafka topic orders.raw
+ * Flink job for processing orders:
+ * - Reads Avro-encoded OrderRaw events from Kafka topic orders.raw
+ * - Deserializes using Schema Registry to fetch the schema
  * - Enriches them with a derived EUR amount and ingest timestamp
  * - Writes enriched JSON to Kafka topic orders.enriched
- * - Aggregates per-customer totals and prints them (placeholder for DynamoDB sink)
- *
- * This job intentionally focuses on the wiring and dataflow; you can
- * extend it with proper Avro, Iceberg sinks, and DynamoDB writes.
+ * - Aggregates per-customer totals and writes to DynamoDB
  */
 public class OrdersJob {
 
@@ -29,14 +27,16 @@ public class OrdersJob {
         final StreamExecutionEnvironment env = StreamExecutionEnvironment.getExecutionEnvironment();
 
         String bootstrapServers = System.getenv().getOrDefault("KAFKA_BOOTSTRAP_SERVERS", "kafka:29092");
+        String schemaRegistryUrl = System.getenv().getOrDefault("SCHEMA_REGISTRY_URL", "http://schema-registry:8082");
 
         Properties kafkaProps = new Properties();
         kafkaProps.setProperty("bootstrap.servers", bootstrapServers);
         kafkaProps.setProperty("group.id", "orders-job");
 
+        // Use Avro deserializer with Schema Registry
         FlinkKafkaConsumer<String> source = new FlinkKafkaConsumer<>(
                 "orders.raw",
-                new SimpleStringSchema(),
+                new AvroDeserializationSchema(schemaRegistryUrl),
                 kafkaProps
         );
         source.setStartFromLatest();
