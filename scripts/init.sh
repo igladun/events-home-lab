@@ -105,6 +105,7 @@ echo "[4/5] Creating DynamoDB table..."
 curl -sS -X POST "http://dynamodb-local:8000/" \
   -H "Content-Type: application/x-amz-json-1.0" \
   -H "X-Amz-Target: DynamoDB_20120810.CreateTable" \
+  -H "Authorization: AWS4-HMAC-SHA256 Credential=fake/20250101/us-east-1/dynamodb/aws4_request" \
   -d '{
     "TableName": "customer_state",
     "KeySchema": [{"AttributeName": "customer_id", "KeyType": "HASH"}],
@@ -123,25 +124,25 @@ echo "[5/5] Submitting Flink job..."
 # Check if JAR exists
 JAR_PATH="/jars/flink-orders-job-0.1.0-SNAPSHOT.jar"
 if [ -f "$JAR_PATH" ]; then
-  # Submit via Flink REST API
-  curl -sS -X POST \
-    -H "Content-Type: application/json" \
-    -d "{\"entryClass\":\"com.example.streamlab.OrdersJob\",\"programArgs\":\"\"}" \
-    "http://flink-jobmanager:8081/jars/$(basename $JAR_PATH)/run" > /dev/null 2>&1 || \
-  # Fallback: try uploading first, then running
-  (
-    echo "  Uploading JAR to Flink..."
-    UPLOAD_RESPONSE=$(curl -sS -X POST -H "Expect:" \
-      -F "jarfile=@${JAR_PATH}" \
-      "http://flink-jobmanager:8081/jars/upload")
-    JAR_ID=$(echo "$UPLOAD_RESPONSE" | grep -o '"filename":"[^"]*"' | cut -d'"' -f4 | xargs basename)
-    if [ -n "$JAR_ID" ]; then
-      curl -sS -X POST "http://flink-jobmanager:8081/jars/${JAR_ID}/run" > /dev/null
-      echo "  ✓ Flink job submitted successfully"
-    else
-      echo "  ⚠ Could not submit job automatically. Submit manually via http://localhost:8081"
-    fi
-  )
+  # Upload JAR to Flink
+  echo "  Uploading JAR to Flink..."
+  UPLOAD_RESPONSE=$(curl -sS -X POST -H "Expect:" \
+    -F "jarfile=@${JAR_PATH}" \
+    "http://flink-jobmanager:8081/jars/upload" 2>&1)
+  
+  # Extract JAR ID from response (filename field contains full path, get basename)
+  JAR_ID=$(echo "$UPLOAD_RESPONSE" | sed -n 's/.*"filename":"\([^"]*\)".*/\1/p' | sed 's|.*/||')
+  
+  if [ -n "$JAR_ID" ]; then
+    echo "  Submitting job..."
+    curl -sS -X POST \
+      -H "Content-Type: application/json" \
+      -d '{"entryClass":"com.example.streamlab.OrdersJob"}' \
+      "http://flink-jobmanager:8081/jars/${JAR_ID}/run" > /dev/null 2>&1
+    echo "  ✓ Flink job submitted successfully"
+  else
+    echo "  ⚠ Could not upload JAR. Submit manually via http://localhost:8081"
+  fi
 else
   echo "  ⚠ JAR not found at ${JAR_PATH}"
   echo "    Build it with: make build-flink"
