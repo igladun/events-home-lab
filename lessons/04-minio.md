@@ -62,7 +62,7 @@ Our MinIO setup (`docker-compose.yml`):
 minio:
   image: minio/minio:RELEASE.2025-07-23T15-54-02Z
   ports:
-    - "9000:9000"   # S3 API
+    - "9002:9000"   # S3 API (using 9002 to avoid conflict with other services)
     - "9001:9001"   # Web Console
   environment:
     MINIO_ROOT_USER: admin
@@ -109,28 +109,28 @@ aws configure set default.region us-east-1
 
 List buckets:
 ```bash
-aws --endpoint-url http://localhost:9000 s3 ls
+aws --endpoint-url http://localhost:9002 s3 ls
 ```
 
 Create a bucket:
 ```bash
-aws --endpoint-url http://localhost:9000 s3 mb s3://my-test-bucket
+aws --endpoint-url http://localhost:9002 s3 mb s3://my-test-bucket
 ```
 
 Upload a file:
 ```bash
 echo "Hello MinIO" > test.txt
-aws --endpoint-url http://localhost:9000 s3 cp test.txt s3://my-test-bucket/
+aws --endpoint-url http://localhost:9002 s3 cp test.txt s3://my-test-bucket/
 ```
 
 List objects in a bucket:
 ```bash
-aws --endpoint-url http://localhost:9000 s3 ls s3://warehouse/ --recursive
+aws --endpoint-url http://localhost:9002 s3 ls s3://warehouse/ --recursive
 ```
 
 Download a file:
 ```bash
-aws --endpoint-url http://localhost:9000 s3 cp s3://my-test-bucket/test.txt ./downloaded.txt
+aws --endpoint-url http://localhost:9002 s3 cp s3://my-test-bucket/test.txt ./downloaded.txt
 ```
 
 ### mc (MinIO Client)

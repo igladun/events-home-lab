@@ -50,7 +50,7 @@ This lab simulates a real-world e-commerce order processing system. Here's what 
 | Kafka | 9092 | Event streaming platform |
 | Schema Registry | 8082 | Schema management for Kafka |
 | Flink JobManager | 8081 | Stream processing orchestration |
-| MinIO | 9000/9001 | S3-compatible object storage |
+| MinIO | 9002/9001 | S3-compatible object storage |
 | Iceberg REST | 8181 | Table catalog for analytics |
 | DynamoDB Local | 8000 | NoSQL database for state |
 | Prometheus | 9090 | Metrics collection |
@@ -63,7 +63,7 @@ Before starting, ensure you have:
 
 - Docker and Docker Compose installed
 - At least 8GB of RAM allocated to Docker
-- Ports 3000, 8000, 8080-8082, 8181, 9000-9001, 9090, 9092 available
+- Ports 3000, 8000, 8080-8082, 8181, 9001-9002, 9090, 9092 available
 
 ## How to Use This Course
 

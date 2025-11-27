@@ -183,7 +183,7 @@ docker run --rm \
 | Schema Registry | 8082 | http://localhost:8082 | Schema management |
 | Kafka UI | 8080 | http://localhost:8080 | Kafka browser |
 | Flink JobManager | 8081 | http://localhost:8081 | Stream processing |
-| MinIO API | 9000 | - | Object storage API |
+| MinIO API | 9002 | - | Object storage API |
 | MinIO Console | 9001 | http://localhost:9001 | Storage browser |
 | Iceberg REST | 8181 | http://localhost:8181 | Table catalog |
 | DynamoDB Local | 8000 | http://localhost:8000/shell/ | NoSQL database |

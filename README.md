@@ -79,7 +79,7 @@ flowchart LR
 
 - Docker and Docker Compose
 - At least **8GB RAM** allocated to Docker
-- Ports available: 3000, 8000, 8080-8082, 8181, 9000-9001, 9090, 9092
+- Ports available: 3000, 8000, 8080-8082, 8181, 9001-9002, 9090, 9092
 
 ## Common Commands
 
