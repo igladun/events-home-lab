@@ -192,5 +192,5 @@ Open [http://localhost:9001](http://localhost:9001), navigate to the `warehouse`
 
 ---
 
-**Previous:** [Lesson 4 - MinIO](04-minio.md) | **Next:** [Lesson 6 - DynamoDB](06-dynamodb.md)
+[← MinIO](04-minio.md) | [Index](../README.md) | [DynamoDB →](06-dynamodb.md)
 

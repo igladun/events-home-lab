@@ -166,7 +166,9 @@ Each order matches `schemas/order_raw.avsc`:
 
 ## Explore It
 
-### Start the Producer
+> **Note:** The producer starts automatically with `docker compose up -d`. The commands below are for manual control.
+
+### Start/Restart the Producer
 
 ```bash
 docker compose up -d orders-producer
@@ -271,5 +273,5 @@ except BufferError:
 
 ---
 
-**Previous:** [Lesson 9 - Kafka UI](09-kafka-ui.md) | **Next:** [Lesson 11 - Putting It Together](11-putting-it-together.md)
+[← Kafka UI](09-kafka-ui.md) | [Index](../README.md) | [Putting It Together →](11-putting-it-together.md)
 

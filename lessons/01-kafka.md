@@ -115,5 +115,5 @@ docker exec streamlab-kafka kafka-consumer-groups \
 
 ---
 
-**Previous:** [Introduction](00-introduction.md) | **Next:** [Lesson 2 - Schema Registry](02-schema-registry.md)
+[← Introduction](00-introduction.md) | [Index](../README.md) | [Schema Registry →](02-schema-registry.md)
 

@@ -1,30 +1,58 @@
+# =============================================================================
+# StreamLab - Real-time Streaming Practice Lab
+# =============================================================================
+# A self-contained lab for learning event-driven data pipelines with:
+# Kafka, Flink, Schema Registry, MinIO, Iceberg, DynamoDB Local
+#
+# Quick Start:
+#   docker compose up -d
+#
+# Web UIs:
+#   - Kafka UI:      http://localhost:8080
+#   - Flink:         http://localhost:8081
+#   - MinIO:         http://localhost:9001  (admin/password)
+#   - Grafana:       http://localhost:3000  (admin/admin)
+#   - Prometheus:    http://localhost:9090
+# =============================================================================
+
 version: "3.9"
 
 services:
+
+  # ===========================================================================
+  # MESSAGE BROKER
+  # ===========================================================================
+  # Kafka in KRaft mode (no ZooKeeper) + Schema Registry for Avro schemas
+
   kafka:
     image: confluentinc/cp-kafka:7.5.0
     hostname: kafka
     container_name: streamlab-kafka
     ports:
-      - "9092:9092"
-      - "19092:19092"
+      - "9092:9092"    # External client access
+      - "19092:19092"  # JMX metrics
     environment:
+      # KRaft mode configuration (no ZooKeeper)
       KAFKA_NODE_ID: 1
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT"
-      KAFKA_ADVERTISED_LISTENERS: "PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092"
-      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
-      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
-      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
-      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
-      KAFKA_JMX_PORT: 19092
-      KAFKA_JMX_HOSTNAME: localhost
       KAFKA_PROCESS_ROLES: "broker,controller"
       KAFKA_CONTROLLER_QUORUM_VOTERS: "1@kafka:29093"
+      CLUSTER_ID: "MkU3OEVBNTcwNTJENDM2Qk"
+      # Listeners
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT"
       KAFKA_LISTENERS: "PLAINTEXT://kafka:29092,CONTROLLER://kafka:29093,PLAINTEXT_HOST://0.0.0.0:9092"
+      KAFKA_ADVERTISED_LISTENERS: "PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092"
       KAFKA_INTER_BROKER_LISTENER_NAME: "PLAINTEXT"
       KAFKA_CONTROLLER_LISTENER_NAMES: "CONTROLLER"
+      # Topic defaults (single broker setup)
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      # Storage
       KAFKA_LOG_DIRS: "/tmp/kraft-combined-logs"
-      CLUSTER_ID: "MkU3OEVBNTcwNTJENDM2Qk"
+      # JMX for monitoring
+      KAFKA_JMX_PORT: 19092
+      KAFKA_JMX_HOSTNAME: localhost
     volumes:
       - kafka-data:/var/lib/kafka/data
     networks:
@@ -58,13 +86,18 @@ services:
       timeout: 5s
       retries: 5
 
+  # ===========================================================================
+  # STREAM PROCESSING
+  # ===========================================================================
+  # Apache Flink cluster: JobManager (coordinator) + TaskManager (worker)
+
   flink-jobmanager:
     image: flink:1.20.0-scala_2.12-java11
     hostname: flink-jobmanager
     container_name: streamlab-flink-jobmanager
     ports:
-      - "8081:8081"
-      - "8083:8083"
+      - "8081:8081"  # Web UI
+      - "8083:8083"  # REST API
     command: jobmanager
     depends_on:
       kafka:
@@ -107,13 +140,18 @@ services:
     networks:
       - stream-network
 
+  # ===========================================================================
+  # STORAGE LAYER
+  # ===========================================================================
+  # MinIO (S3-compatible) for Iceberg tables, DynamoDB Local for state
+
   minio:
-    image: minio/minio:RELEASE.2025-07-23T15-54-02Z
+    image: minio/minio:RELEASE.2024-01-16T16-07-38Z
     hostname: minio
     container_name: streamlab-minio
     ports:
-      - "9000:9000"
-      - "9001:9001"
+      - "9000:9000"  # S3 API
+      - "9001:9001"  # Web Console
     environment:
       MINIO_ROOT_USER: admin
       MINIO_ROOT_PASSWORD: password
@@ -124,7 +162,7 @@ services:
     networks:
       - stream-network
     healthcheck:
-      test: ["CMD-SHELL", "curl -k -f http://127.0.0.1:9001/minio/health/live || exit 1"]
+      test: ["CMD", "mc", "ready", "local"]
       interval: 30s
       timeout: 20s
       retries: 3
@@ -155,7 +193,7 @@ services:
       retries: 5
 
   dynamodb-local:
-    image: amazon/dynamodb-local:latest
+    image: amazon/dynamodb-local:2.2.1
     hostname: dynamodb-local
     container_name: streamlab-dynamodb-local
     ports:
@@ -164,13 +202,18 @@ services:
     networks:
       - stream-network
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:8000/shell/ || exit 1"]
+      test: ["CMD-SHELL", "curl -sf -X POST http://localhost:8000 -H 'Content-Type: application/x-amz-json-1.0' -H 'X-Amz-Target: DynamoDB_20120810.ListTables' -H 'Authorization: AWS4-HMAC-SHA256 Credential=fake/20250101/us-east-1/dynamodb/aws4_request' -d '{}' | grep -q TableNames"]
       interval: 10s
       timeout: 5s
       retries: 5
 
+  # ===========================================================================
+  # OBSERVABILITY
+  # ===========================================================================
+  # Prometheus for metrics, Grafana for dashboards, Kafka UI for debugging
+
   prometheus:
-    image: prom/prometheus:latest
+    image: prom/prometheus:v2.47.0
     hostname: prometheus
     container_name: streamlab-prometheus
     ports:
@@ -181,7 +224,7 @@ services:
       - stream-network
 
   grafana:
-    image: grafana/grafana:latest
+    image: grafana/grafana:10.2.0
     hostname: grafana
     container_name: streamlab-grafana
     ports:
@@ -192,33 +235,8 @@ services:
     networks:
       - stream-network
 
-  flink-job-builder:
-    image: maven:3.9-eclipse-temurin-11
-    hostname: flink-job-builder
-    container_name: streamlab-flink-job-builder
-    working_dir: /workspace
-    command: sleep infinity
-    volumes:
-      - ./flink-job:/workspace
-      - ~/.m2:/root/.m2
-    networks:
-      - stream-network
-
-  orders-producer:
-    build: ./python-producer
-    hostname: orders-producer
-    container_name: streamlab-orders-producer
-    depends_on:
-      kafka:
-        condition: service_healthy
-    environment:
-      KAFKA_BOOTSTRAP_SERVERS: "kafka:29092"
-      ORDERS_TOPIC: "orders.raw"
-    networks:
-      - stream-network
-
   kafka-ui:
-    image: provectuslabs/kafka-ui:latest
+    image: provectuslabs/kafka-ui:v0.7.1
     hostname: kafka-ui
     container_name: streamlab-kafka-ui
     depends_on:
@@ -236,14 +254,86 @@ services:
     networks:
       - stream-network
 
+  # ===========================================================================
+  # BUILD & INIT CONTAINERS
+  # ===========================================================================
+  # flink-job-builder: Builds the Flink JAR (runs once, then exits)
+  # streamlab-init: Sets up topics, schemas, tables, and submits the Flink job
+  # orders-producer: Generates sample order events
+
+  flink-job-builder:
+    image: maven:3.9-eclipse-temurin-11
+    hostname: flink-job-builder
+    container_name: streamlab-flink-job-builder
+    working_dir: /workspace
+    command: >
+      sh -c "
+        if [ ! -f /jars/flink-orders-job-0.1.0-SNAPSHOT.jar ]; then
+          echo 'Building Flink job JAR...'
+          mvn -f /workspace/pom.xml clean package -DskipTests -q
+          cp /workspace/target/flink-orders-job-0.1.0-SNAPSHOT.jar /jars/
+          echo 'Flink job JAR built successfully'
+        else
+          echo 'Flink job JAR already exists, skipping build'
+        fi
+      "
+    volumes:
+      - ./flink-job:/workspace
+      - ./jars:/jars
+      - maven-cache:/root/.m2
+    networks:
+      - stream-network
+
+  streamlab-init:
+    image: confluentinc/cp-kafka:7.5.0
+    hostname: streamlab-init
+    container_name: streamlab-init
+    depends_on:
+      flink-job-builder:
+        condition: service_completed_successfully
+      kafka:
+        condition: service_healthy
+      schema-registry:
+        condition: service_healthy
+      dynamodb-local:
+        condition: service_healthy
+      flink-jobmanager:
+        condition: service_healthy
+    volumes:
+      - ./scripts/init.sh:/init.sh:ro
+      - ./schemas:/schemas:ro
+      - ./jars:/jars:ro
+    entrypoint: ["/bin/bash", "/init.sh"]
+    networks:
+      - stream-network
+    restart: "no"
+
+  orders-producer:
+    build: ./python-producer
+    hostname: orders-producer
+    container_name: streamlab-orders-producer
+    depends_on:
+      streamlab-init:
+        condition: service_completed_successfully
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: "kafka:29092"
+      ORDERS_TOPIC: "orders.raw"
+    networks:
+      - stream-network
+    restart: unless-stopped
+
+# =============================================================================
+# VOLUMES & NETWORKS
+# =============================================================================
+
 volumes:
   kafka-data:
   flink-data:
   minio-data:
   grafana-data:
+  maven-cache:  # Caches Maven dependencies for faster rebuilds
 
 networks:
   stream-network:
+    name: streamlab-network  # Explicit name, doesn't change with folder name
     driver: bridge
-
-

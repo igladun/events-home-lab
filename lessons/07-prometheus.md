@@ -198,5 +198,5 @@ curl http://localhost:9090/metrics
 
 ---
 
-**Previous:** [Lesson 6 - DynamoDB](06-dynamodb.md) | **Next:** [Lesson 8 - Grafana](08-grafana.md)
+[← DynamoDB](06-dynamodb.md) | [Index](../README.md) | [Grafana →](08-grafana.md)
 

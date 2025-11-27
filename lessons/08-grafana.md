@@ -186,5 +186,5 @@ Then add JSON dashboard files to the same directory.
 
 ---
 
-**Previous:** [Lesson 7 - Prometheus](07-prometheus.md) | **Next:** [Lesson 9 - Kafka UI](09-kafka-ui.md)
+[← Prometheus](07-prometheus.md) | [Index](../README.md) | [Kafka UI →](09-kafka-ui.md)
 

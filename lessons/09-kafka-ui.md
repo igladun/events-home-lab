@@ -190,5 +190,5 @@ Zero lag = Consumer is caught up
 
 ---
 
-**Previous:** [Lesson 8 - Grafana](08-grafana.md) | **Next:** [Lesson 10 - Python Producer](10-python-producer.md)
+[← Grafana](08-grafana.md) | [Index](../README.md) | [Python Producer →](10-python-producer.md)
 

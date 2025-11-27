@@ -33,7 +33,11 @@ done
 echo "  ✓ Schema Registry is ready"
 
 # Wait for DynamoDB Local
-until curl -sf http://dynamodb-local:8000/shell/ > /dev/null 2>&1; do
+until curl -sf -X POST http://dynamodb-local:8000 \
+  -H 'Content-Type: application/x-amz-json-1.0' \
+  -H 'X-Amz-Target: DynamoDB_20120810.ListTables' \
+  -H 'Authorization: AWS4-HMAC-SHA256 Credential=fake/20250101/us-east-1/dynamodb/aws4_request' \
+  -d '{}' 2>&1 | grep -q TableNames; do
   echo "  Waiting for DynamoDB Local..."
   sleep 2
 done

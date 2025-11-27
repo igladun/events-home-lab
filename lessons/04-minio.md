@@ -153,5 +153,5 @@ docker run --rm -it --network stream-network minio/mc ls local/
 
 ---
 
-**Previous:** [Lesson 3 - Apache Flink](03-flink.md) | **Next:** [Lesson 5 - Apache Iceberg](05-iceberg.md)
+[← Flink](03-flink.md) | [Index](../README.md) | [Iceberg →](05-iceberg.md)
 

@@ -86,9 +86,15 @@ schema-registry:
 {
   "type": "record",
   "name": "OrderEnriched",
+  "namespace": "com.example.streamlab",
   "fields": [
-    // ... original fields ...
+    { "name": "order_id", "type": "string" },
+    { "name": "customer_id", "type": "string" },
+    { "name": "status", "type": "string" },
+    { "name": "currency", "type": "string" },
+    { "name": "amount", "type": "double" },
     { "name": "amount_eur", "type": "double" },
+    { "name": "event_time", "type": { "type": "long", "logicalType": "timestamp-millis" } },
     { "name": "ingest_time", "type": { "type": "long", "logicalType": "timestamp-millis" } }
   ]
 }
@@ -144,5 +150,5 @@ Open [http://localhost:8080](http://localhost:8080), navigate to "Schema Registr
 
 ---
 
-**Previous:** [Lesson 1 - Kafka](01-kafka.md) | **Next:** [Lesson 3 - Apache Flink](03-flink.md)
+[← Kafka](01-kafka.md) | [Index](../README.md) | [Flink →](03-flink.md)
 

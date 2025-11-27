@@ -7,7 +7,7 @@ set -euo pipefail
 ENDPOINT_URL="${ENDPOINT_URL:-http://dynamodb-local:8000}"
 TABLE_NAME="${TABLE_NAME:-customer_state}"
 AWS_CLI_IMAGE="${AWS_CLI_IMAGE:-amazon/aws-cli:2.17.59}"
-NETWORK="${NETWORK:-events-home-lab_stream-network}"
+NETWORK="${NETWORK:-streamlab-network}"
 
 echo "Creating DynamoDB table ${TABLE_NAME} on ${ENDPOINT_URL} via container ${AWS_CLI_IMAGE} (network ${NETWORK})..."
 

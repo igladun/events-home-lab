@@ -90,5 +90,5 @@ Before starting, ensure you have:
 
 ---
 
-**Next:** [Lesson 1 - Apache Kafka](01-kafka.md)
+[Index](../README.md) | [Kafka →](01-kafka.md)
 

@@ -177,7 +177,7 @@ aws dynamodb put-item \
 Run AWS CLI via Docker:
 ```bash
 docker run --rm \
-  --network events-home-lab_stream-network \
+  --network streamlab-network \
   -e AWS_REGION=us-east-1 \
   -e AWS_ACCESS_KEY_ID=test \
   -e AWS_SECRET_ACCESS_KEY=test \
@@ -196,5 +196,5 @@ docker run --rm \
 
 ---
 
-**Previous:** [Lesson 5 - Apache Iceberg](05-iceberg.md) | **Next:** [Lesson 7 - Prometheus](07-prometheus.md)
+[← Iceberg](05-iceberg.md) | [Index](../README.md) | [Prometheus →](07-prometheus.md)
 

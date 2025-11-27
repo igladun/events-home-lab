@@ -130,41 +130,24 @@ enriched
 
 ## Running the Complete Pipeline
 
-### 1. Start All Services
+### Quick Start (One Command)
+
 ```bash
 docker compose up -d
 ```
 
-### 2. Create Topics and Tables
-```bash
-./scripts/create-topics.sh
-./scripts/register-schemas.sh
-./scripts/create-dynamodb-table.sh
-```
+That's it! Everything starts automatically:
+- Builds the Flink job JAR (first run only)
+- Creates Kafka topics
+- Registers Avro schemas
+- Creates DynamoDB table
+- Submits the Flink job
+- Starts the event producer
 
-### 3. Build and Deploy Flink Job
-```bash
-# Build JAR
-docker compose run --rm flink-job-builder mvn -f /workspace/pom.xml clean package
-
-# Copy to jars folder
-cp flink-job/target/flink-orders-job-0.1.0-SNAPSHOT.jar jars/
-
-# Submit via Flink UI at http://localhost:8081
-# Or via CLI:
-docker exec streamlab-flink-jobmanager ./bin/flink run \
-  /opt/flink/jars/flink-orders-job-0.1.0-SNAPSHOT.jar
-```
-
-### 4. Initialize Iceberg (Optional)
+### Initialize Iceberg (Optional)
 ```bash
 docker exec -it streamlab-flink-jobmanager ./bin/sql-client.sh
 # Then: SOURCE /opt/flink/sql/init-iceberg.sql;
-```
-
-### 5. Start Event Generation
-```bash
-docker compose up -d orders-producer
 ```
 
 ### 6. Observe the Pipeline
@@ -182,7 +165,7 @@ docker compose up -d orders-producer
 ### 7. Query Customer State
 ```bash
 docker run --rm \
-  --network events-home-lab_stream-network \
+  --network streamlab-network \
   -e AWS_REGION=us-east-1 \
   -e AWS_ACCESS_KEY_ID=test \
   -e AWS_SECRET_ACCESS_KEY=test \
@@ -277,5 +260,5 @@ These technologies form the foundation of modern data platforms at companies lik
 
 ---
 
-**Previous:** [Lesson 10 - Python Producer](10-python-producer.md) | **Back to:** [Introduction](00-introduction.md)
+[← Python Producer](10-python-producer.md) | [Index](../README.md) | [Introduction](00-introduction.md)
 

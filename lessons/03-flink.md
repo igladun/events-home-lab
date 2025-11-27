@@ -199,5 +199,5 @@ docker exec -it streamlab-flink-jobmanager ./bin/sql-client.sh
 
 ---
 
-**Previous:** [Lesson 2 - Schema Registry](02-schema-registry.md) | **Next:** [Lesson 4 - MinIO](04-minio.md)
+[← Schema Registry](02-schema-registry.md) | [Index](../README.md) | [MinIO →](04-minio.md)
 
