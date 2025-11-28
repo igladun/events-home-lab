@@ -45,25 +45,23 @@ This lab simulates a real-world e-commerce order processing system. Here's what 
 
 ## Services at a Glance
 
-| Service | Port | Purpose |
-|---------|------|---------|
-| Kafka | 9092 | Event streaming platform |
-| Schema Registry | 8082 | Schema management for Kafka |
-| Flink JobManager | 8081 | Stream processing orchestration |
-| MinIO | 9002/9001 | S3-compatible object storage |
-| Iceberg REST | 8181 | Table catalog for analytics |
-| DynamoDB Local | 8000 | NoSQL database for state |
-| Prometheus | 9090 | Metrics collection |
-| Grafana | 3000 | Dashboards and visualization |
-| Kafka UI | 8080 | Kafka management interface |
+| Service | Purpose |
+|---------|---------|
+| Kafka | Event streaming platform |
+| Schema Registry | Schema management for Kafka |
+| Flink JobManager | Stream processing orchestration |
+| MinIO | S3-compatible object storage |
+| Iceberg REST | Table catalog for analytics |
+| DynamoDB Local | NoSQL database |
+| Prometheus | Metrics collection |
+| Grafana | Dashboards and visualization |
+| Kafka UI | Kafka management interface |
+
+For ports and URLs, see the **Web UIs** section in the main [README](../README.md) and the detailed **Service Reference** table in [Lesson 1-10](1-10-putting-it-together.md).
 
 ## Prerequisites
 
-Before starting, ensure you have:
-
-- Docker and Docker Compose installed
-- At least 8GB of RAM allocated to Docker
-- Ports 3000, 8000, 8080-8082, 8181, 9001-9002, 9090, 9092 available
+Before starting, make sure your environment meets the **Prerequisites** described in the main [README](../README.md) (Docker, RAM, and required ports).
 
 ## How to Use This Course
 

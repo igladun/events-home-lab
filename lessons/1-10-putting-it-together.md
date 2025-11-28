@@ -136,17 +136,13 @@ enriched
 
 ### Quick Start (One Command)
 
+Start all services using the **Quick Start** command from the main [README](../README.md):
+
 ```bash
 docker compose up -d
 ```
 
-That's it! Everything starts automatically:
-- Builds the Flink job JAR (first run only)
-- Creates Kafka topics
-- Registers Avro schemas
-- Creates DynamoDB table
-- Submits the Flink job
-- Starts the event producer
+Once everything is running, use this lesson to trace an order end to end through the platform.
 
 ### Iceberg Data (Automatic)
 
