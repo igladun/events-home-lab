@@ -12,6 +12,7 @@ import org.apache.flink.connector.kafka.sink.KafkaRecordSerializationSchema;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.Properties;
+import org.apache.flink.streaming.api.windowing.assigners.TumblingProcessingTimeWindows;
 
 /**
  * Flink job for processing orders:
@@ -72,11 +73,12 @@ public class OrdersJob {
         IcebergOrdersSink.addSink(enrichedStream, icebergCatalogUri, s3Endpoint);
 
         // Simple per-customer total as a placeholder for DynamoDB sink
+        // Using processing-time windows (30 seconds for faster feedback)
         DataStream<Tuple2<String, Double>> customerTotals =
                 enrichedStream
                         .map(JsonOrderTransforms::toCustomerAmount)
                         .keyBy(value -> value.f0)
-                        .timeWindow(Time.minutes(2))
+                        .window(TumblingProcessingTimeWindows.of(Time.seconds(30)))
                         .reduce((a, b) -> Tuple2.of(a.f0, a.f1 + b.f1));
 
         // Upsert aggregated totals into DynamoDB Local / LocalStack
