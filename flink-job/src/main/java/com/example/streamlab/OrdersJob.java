@@ -76,7 +76,7 @@ public class OrdersJob {
                 enrichedStream
                         .map(JsonOrderTransforms::toCustomerAmount)
                         .keyBy(value -> value.f0)
-                        .timeWindow(Time.minutes(5))
+                        .timeWindow(Time.minutes(2))
                         .reduce((a, b) -> Tuple2.of(a.f0, a.f1 + b.f1));
 
         // Upsert aggregated totals into DynamoDB Local / LocalStack
