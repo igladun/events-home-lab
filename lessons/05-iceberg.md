@@ -182,6 +182,47 @@ FROM orders_enriched
 GROUP BY customer_id;
 ```
 
+### Query with DuckDB (Recommended)
+
+DuckDB provides a lightweight, fast alternative to query Iceberg tables directly from your terminal. It runs in a small Docker container (~50MB) connected to the StreamLab network.
+
+**Query your data:**
+```bash
+make query
+```
+
+This opens an interactive SQL shell with the `orders_enriched` view pre-configured:
+
+```sql
+-- Sample queries in DuckDB
+SELECT * FROM orders_enriched LIMIT 10;
+
+-- Aggregate by customer
+SELECT customer_id, 
+       COUNT(*) as order_count,
+       SUM(amount_eur) as total_eur
+FROM orders_enriched 
+GROUP BY customer_id
+ORDER BY total_eur DESC;
+
+-- Filter by status
+SELECT * FROM orders_enriched WHERE status = 'completed';
+
+-- Time-based analysis
+SELECT DATE_TRUNC('hour', event_time) as hour,
+       COUNT(*) as orders
+FROM orders_enriched
+GROUP BY 1
+ORDER BY 1;
+```
+
+DuckDB features:
+- Runs in a lightweight Docker container (no local install needed)
+- Interactive CLI with syntax highlighting and tab completion
+- Fast columnar query execution
+- Export results: `.mode csv` then query, or `COPY ... TO 'file.csv'`
+- Direct Parquet/Iceberg support
+
 ### Iceberg REST API
 
 Check catalog health:
@@ -217,6 +258,7 @@ Open [http://localhost:9001](http://localhost:9001), navigate to the `warehouse`
 - [Flink + Iceberg Integration](https://iceberg.apache.org/docs/latest/flink/)
 - [Time Travel in Iceberg](https://iceberg.apache.org/docs/latest/spark-queries/#time-travel)
 - [Iceberg REST Catalog](https://iceberg.apache.org/docs/latest/rest-catalog/)
+- [DuckDB Iceberg Extension](https://duckdb.org/docs/extensions/iceberg.html)
 
 ---
 

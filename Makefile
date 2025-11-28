@@ -3,7 +3,7 @@
 # =============================================================================
 # Common commands for the streaming lab
 
-.PHONY: up down clean logs status urls build-flink rebuild help
+.PHONY: up down clean logs status urls build-flink rebuild query help
 
 # Default target
 help:
@@ -17,6 +17,7 @@ help:
 	@echo "  make urls        Show service URLs"
 	@echo "  make build-flink Build the Flink job JAR"
 	@echo "  make rebuild     Rebuild and restart everything"
+	@echo "  make query       Open DuckDB shell to query Iceberg tables"
 	@echo ""
 
 # Start all services
@@ -60,3 +61,7 @@ build-flink:
 # Full rebuild: clean, build, and start
 rebuild: clean build-flink up
 	@echo "✓ Rebuild complete"
+
+# Query Iceberg tables with DuckDB
+query:
+	@./scripts/query.sh
