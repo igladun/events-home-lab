@@ -114,7 +114,7 @@ public void invoke(Tuple2<String, Double> value, Context context) {
 
 **Data Flow:**
 ```
-Flink (5-min window aggregation) ──▶ DynamoDB (customer_state)
+Flink (2-min window aggregation) ──▶ DynamoDB (customer_state)
                                            │
                                            ▼
                                     Real-time queries
@@ -123,8 +123,14 @@ Flink (5-min window aggregation) ──▶ DynamoDB (customer_state)
 
 ## Explore It
 
-### DynamoDB Local Shell
-Open [http://localhost:8000/shell/](http://localhost:8000/shell/) for a simple web console.
+### DynamoDB Admin UI
+Open [http://localhost:8001](http://localhost:8001) to browse tables and view stored data using dynamodb-admin.
+
+This UI allows you to:
+- View all tables
+- Browse items in each table
+- Create, edit, and delete items
+- Run scans and queries
 
 ### AWS CLI
 

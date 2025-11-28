@@ -46,6 +46,7 @@ status:
 	@echo "  MinIO:         http://localhost:9001"
 	@echo "  Grafana:       http://localhost:3000"
 	@echo "  Prometheus:    http://localhost:9090"
+	@echo "  DynamoDB Admin: http://localhost:8001"
 
 # Build the Flink job JAR using Maven container
 build-flink:

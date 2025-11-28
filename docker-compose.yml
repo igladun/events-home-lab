@@ -13,6 +13,7 @@
 #   - MinIO:         http://localhost:9001  (admin/password)
 #   - Grafana:       http://localhost:3000  (admin/admin)
 #   - Prometheus:    http://localhost:9090
+#   - DynamoDB Admin: http://localhost:8001
 # =============================================================================
 
 version: "3.9"
@@ -210,7 +211,9 @@ services:
     container_name: streamlab-dynamodb-local
     ports:
       - "8000:8000"
-    command: ["-jar", "DynamoDBLocal.jar", "-sharedDb", "-inMemory"]
+    command: ["-jar", "DynamoDBLocal.jar", "-sharedDb", "-dbPath", "/data"]
+    volumes:
+      - dynamodb-data:/data
     networks:
       - stream-network
     healthcheck:
@@ -218,6 +221,23 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+
+  dynamodb-admin:
+    image: aaronshaf/dynamodb-admin:latest
+    hostname: dynamodb-admin
+    container_name: streamlab-dynamodb-admin
+    depends_on:
+      dynamodb-local:
+        condition: service_healthy
+    ports:
+      - "8001:8001"
+    environment:
+      DYNAMO_ENDPOINT: "http://dynamodb-local:8000"
+      AWS_REGION: "us-east-1"
+      AWS_ACCESS_KEY_ID: "local"
+      AWS_SECRET_ACCESS_KEY: "local"
+    networks:
+      - stream-network
 
   # ===========================================================================
   # OBSERVABILITY
@@ -363,6 +383,7 @@ volumes:
   flink-data:
   minio-data:
   grafana-data:
+  dynamodb-data:
   maven-cache:  # Caches Maven dependencies for faster rebuilds
 
 networks:
