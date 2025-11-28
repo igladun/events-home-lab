@@ -3,7 +3,7 @@
 # =============================================================================
 # Common commands for the streaming lab
 
-.PHONY: up down clean logs status urls build-flink rebuild query help
+.PHONY: up down clean logs status query help
 
 # Default target
 help:
@@ -14,9 +14,6 @@ help:
 	@echo "  make clean       Stop services and delete all data volumes"
 	@echo "  make logs        Follow logs from all services"
 	@echo "  make status      Show status of all containers"
-	@echo "  make urls        Show service URLs"
-	@echo "  make build-flink Build the Flink job JAR"
-	@echo "  make rebuild     Rebuild and restart everything"
 	@echo "  make query       Open DuckDB shell to query Iceberg tables"
 	@echo ""
 
@@ -48,19 +45,6 @@ status:
 	@echo "  Grafana:       http://localhost:3000"
 	@echo "  Prometheus:    http://localhost:9090"
 	@echo "  DynamoDB Admin: http://localhost:8001"
-
-# Build the Flink job JAR using Maven container
-build-flink:
-	@echo "Building Flink job JAR..."
-	docker-compose --profile build run --rm flink-job-builder \
-		mvn -f /workspace/pom.xml clean package -DskipTests
-	@mkdir -p jars
-	cp flink-job/target/flink-orders-job-0.1.0-SNAPSHOT.jar jars/
-	@echo "✓ JAR copied to jars/"
-
-# Full rebuild: clean, build, and start
-rebuild: clean build-flink up
-	@echo "✓ Rebuild complete"
 
 # Query Iceberg tables with DuckDB
 query:
