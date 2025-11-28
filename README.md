@@ -31,22 +31,6 @@ In order to learn Apache Flink locally, this project began as a personal sandbox
    - In **Flink Dashboard**, the streaming job is in a **RUNNING** state and processing records.
    - In **MinIO Console**, under the warehouse path, new data files appear for the Iceberg `orders_enriched` table.
 
-## Quick Start
-
-```bash
-docker compose up -d
-```
-
-That's it! Everything starts automatically:
-- Builds the Flink job JAR (first run only, cached after)
-- Creates Kafka topics (`orders.raw`, `orders.enriched`)
-- Registers Avro schemas
-- Creates DynamoDB table (`customer_state`)
-- Submits the Flink job
-- Starts the event producer
-
-Open [http://localhost:8080](http://localhost:8080) (Kafka UI) to see events flowing.
-
 ## Architecture
 
 ```mermaid
