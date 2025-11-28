@@ -1,4 +1,4 @@
-# Lesson 2: Confluent Schema Registry
+# Track 1 – Lesson 3: Confluent Schema Registry
 
 ## What is it?
 
@@ -345,5 +345,5 @@ Open [http://localhost:8080](http://localhost:8080), navigate to "Schema Registr
 
 ---
 
-[← Kafka](01-kafka.md) | [Index](../README.md) | [Flink →](03-flink.md)
+[← Kafka](1-02-kafka.md) | [Index](../README.md) | [Kafka UI →](1-04-kafka-ui.md)
 

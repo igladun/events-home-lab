@@ -1,4 +1,4 @@
-# Lesson 8: Grafana
+# Track 2 – Lesson 2: Grafana
 
 ## What is it?
 
@@ -186,5 +186,5 @@ Then add JSON dashboard files to the same directory.
 
 ---
 
-[← Prometheus](07-prometheus.md) | [Index](../README.md) | [Kafka UI →](09-kafka-ui.md)
+[← Prometheus](2-01-prometheus.md) | [Index](../README.md)
 

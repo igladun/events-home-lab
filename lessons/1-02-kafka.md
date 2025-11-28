@@ -1,4 +1,4 @@
-# Lesson 1: Apache Kafka
+# Track 1 – Lesson 2: Apache Kafka
 
 ## What is it?
 
@@ -127,5 +127,5 @@ docker exec streamlab-kafka kafka-consumer-groups \
 
 ---
 
-[← Introduction](00-introduction.md) | [Index](../README.md) | [Schema Registry →](02-schema-registry.md)
+[← Introduction](1-01-introduction.md) | [Index](../README.md) | [Schema Registry →](1-03-schema-registry.md)
 

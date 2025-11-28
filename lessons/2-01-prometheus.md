@@ -1,4 +1,4 @@
-# Lesson 7: Prometheus
+# Track 2 – Lesson 1: Prometheus
 
 ## What is it?
 
@@ -198,5 +198,5 @@ curl http://localhost:9090/metrics
 
 ---
 
-[← DynamoDB](06-dynamodb.md) | [Index](../README.md) | [Grafana →](08-grafana.md)
+[← Putting It Together](1-10-putting-it-together.md) | [Index](../README.md) | [Grafana →](2-02-grafana.md)
 

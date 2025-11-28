@@ -1,4 +1,4 @@
-# Lesson 9: Kafka UI
+# Track 1 – Lesson 4: Kafka UI
 
 ## What is it?
 
@@ -190,5 +190,5 @@ Zero lag = Consumer is caught up
 
 ---
 
-[← Grafana](08-grafana.md) | [Index](../README.md) | [Python Producer →](10-python-producer.md)
+[← Schema Registry](1-03-schema-registry.md) | [Index](../README.md) | [Flink →](1-05-flink.md)
 

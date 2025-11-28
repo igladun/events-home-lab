@@ -1,4 +1,4 @@
-# Lesson 0: Introduction to the Streaming Lab
+# Track 1 – Lesson 1: Introduction to the Streaming Lab
 
 Welcome to the Real-time Streaming Practice Lab! This mini-course will guide you through each component of a modern event-driven data pipeline.
 
@@ -68,27 +68,36 @@ Before starting, ensure you have:
 ## How to Use This Course
 
 1. Start the services: `docker compose up -d`
-2. Follow the lessons in order (01 through 11)
-3. Each lesson includes hands-on exploration tasks
-4. The final lesson ties everything together
+2. Work through **Track 1 – Data & Streaming** lessons in order
+3. Optionally explore **Track 2 – Monitoring & Observability** afterwards
+4. Each lesson includes hands-on exploration tasks
+5. The final Track 1 lesson ties everything together
 
 ## Lesson Index
 
+### Track 1 – Data & Streaming
+
 | # | Lesson | Topic |
 |---|--------|-------|
-| 01 | [Kafka](01-kafka.md) | Event streaming fundamentals |
-| 02 | [Schema Registry](02-schema-registry.md) | Schema management |
-| 03 | [Flink](03-flink.md) | Stream processing |
-| 04 | [MinIO](04-minio.md) | Object storage |
-| 05 | [Iceberg](05-iceberg.md) | Table format for analytics |
-| 06 | [DynamoDB](06-dynamodb.md) | NoSQL state store |
-| 07 | [Prometheus](07-prometheus.md) | Metrics collection |
-| 08 | [Grafana](08-grafana.md) | Visualization |
-| 09 | [Kafka UI](09-kafka-ui.md) | Kafka management |
-| 10 | [Python Producer](10-python-producer.md) | Event generation |
-| 11 | [Putting It Together](11-putting-it-together.md) | Architecture recap |
+| 1-01 | [Introduction](1-01-introduction.md) | Overview and architecture |
+| 1-02 | [Kafka](1-02-kafka.md) | Event streaming fundamentals |
+| 1-03 | [Schema Registry](1-03-schema-registry.md) | Schema management |
+| 1-04 | [Kafka UI](1-04-kafka-ui.md) | Inspecting topics, messages, and consumers |
+| 1-05 | [Flink](1-05-flink.md) | Stream processing |
+| 1-06 | [MinIO](1-06-minio.md) | Object storage |
+| 1-07 | [Iceberg](1-07-iceberg.md) | Table format for analytics |
+| 1-08 | [DynamoDB](1-08-dynamodb.md) | NoSQL state store |
+| 1-09 | [Python Producer](1-09-python-producer.md) | Event generation |
+| 1-10 | [Putting It Together](1-10-putting-it-together.md) | End-to-end pipeline recap |
+
+### Track 2 – Monitoring & Observability
+
+| # | Lesson | Topic |
+|---|--------|-------|
+| 2-01 | [Prometheus](2-01-prometheus.md) | Metrics collection |
+| 2-02 | [Grafana](2-02-grafana.md) | Dashboards and visualization |
 
 ---
 
-[Index](../README.md) | [Kafka →](01-kafka.md)
+[Index](../README.md) | [Kafka →](1-02-kafka.md)
 
