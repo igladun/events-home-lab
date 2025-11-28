@@ -1,4 +1,4 @@
-# Lesson 11: Putting It All Together
+# Track 1 – Lesson 10: Putting It All Together
 
 Congratulations on completing the lessons! Now let's see how all the pieces work together as a complete streaming data platform.
 
@@ -276,5 +276,5 @@ These technologies form the foundation of modern data platforms at companies lik
 
 ---
 
-[← Python Producer](10-python-producer.md) | [Index](../README.md) | [Introduction](00-introduction.md)
+[← Python Producer](1-09-python-producer.md) | [Index](../README.md) | [Prometheus →](2-01-prometheus.md)
 

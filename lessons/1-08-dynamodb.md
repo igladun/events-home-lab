@@ -1,4 +1,4 @@
-# Lesson 6: Amazon DynamoDB (Local)
+# Track 1 – Lesson 8: Amazon DynamoDB (Local)
 
 ## What is it?
 
@@ -202,5 +202,5 @@ docker run --rm \
 
 ---
 
-[← Iceberg](05-iceberg.md) | [Index](../README.md) | [Prometheus →](07-prometheus.md)
+[← Iceberg](1-07-iceberg.md) | [Index](../README.md) | [Python Producer →](1-09-python-producer.md)
 

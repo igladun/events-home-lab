@@ -1,4 +1,4 @@
-# Lesson 5: Apache Iceberg
+# Track 1 – Lesson 7: Apache Iceberg
 
 ## What is it?
 
@@ -262,5 +262,5 @@ Open [http://localhost:9001](http://localhost:9001), navigate to the `warehouse`
 
 ---
 
-[← MinIO](04-minio.md) | [Index](../README.md) | [DynamoDB →](06-dynamodb.md)
+[← MinIO](1-06-minio.md) | [Index](../README.md) | [DynamoDB →](1-08-dynamodb.md)
 

@@ -1,4 +1,4 @@
-# Lesson 4: MinIO
+# Track 1 – Lesson 6: MinIO
 
 ## What is it?
 
@@ -153,5 +153,5 @@ docker run --rm -it --network stream-network minio/mc ls local/
 
 ---
 
-[← Flink](03-flink.md) | [Index](../README.md) | [Iceberg →](05-iceberg.md)
+[← Flink](1-05-flink.md) | [Index](../README.md) | [Iceberg →](1-07-iceberg.md)
 

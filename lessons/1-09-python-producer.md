@@ -1,4 +1,4 @@
-# Lesson 10: Python Kafka Producer
+# Track 1 – Lesson 9: Python Kafka Producer
 
 ## What is it?
 
@@ -273,5 +273,5 @@ except BufferError:
 
 ---
 
-[← Kafka UI](09-kafka-ui.md) | [Index](../README.md) | [Putting It Together →](11-putting-it-together.md)
+[← DynamoDB](1-08-dynamodb.md) | [Index](../README.md) | [Putting It Together →](1-10-putting-it-together.md)
 

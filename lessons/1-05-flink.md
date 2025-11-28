@@ -1,4 +1,4 @@
-# Lesson 3: Apache Flink
+# Track 1 – Lesson 5: Apache Flink
 
 ## What is it?
 
@@ -202,5 +202,5 @@ docker exec -it streamlab-flink-jobmanager ./bin/sql-client.sh
 
 ---
 
-[← Schema Registry](02-schema-registry.md) | [Index](../README.md) | [MinIO →](04-minio.md)
+[← Kafka UI](1-04-kafka-ui.md) | [Index](../README.md) | [MinIO →](1-06-minio.md)
 

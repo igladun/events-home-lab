@@ -5,7 +5,9 @@
 
 A self-contained lab to practice building real-time streaming pipelines using **Kafka**, **Flink**, **Schema Registry**, **MinIO** (S3-compatible storage), **Iceberg**, and **DynamoDB Local**.
 
-**New to streaming?** Start with the [lessons](lessons/00-introduction.md) - a step-by-step guide covering each component.
+Use this repository as a **ready-to-run scaffold** for experimenting with modern event-driven data platforms.
+
+**New to streaming?** Work through the guided lessons in `lessons/`, starting from [Track&nbsp;1 – Introduction](lessons/1-01-introduction.md).
 
 ## Quick Start
 
@@ -95,22 +97,33 @@ make rebuild     # Clean rebuild everything
 
 ## Learning Path
 
-Follow the lessons in order to understand each component:
+This lab includes a set of **short, focused lessons** that make it easy to learn streaming step by step while reusing this project as a scaffold for your own experiments.
+
+### Track 1 – Data & Streaming
+
+Start here to learn how data flows through the pipeline.
 
 | # | Lesson | Topic |
 |---|--------|-------|
-| 00 | [Introduction](lessons/00-introduction.md) | Overview and architecture |
-| 01 | [Kafka](lessons/01-kafka.md) | Event streaming fundamentals |
-| 02 | [Schema Registry](lessons/02-schema-registry.md) | Schema management |
-| 03 | [Flink](lessons/03-flink.md) | Stream processing |
-| 04 | [MinIO](lessons/04-minio.md) | Object storage |
-| 05 | [Iceberg](lessons/05-iceberg.md) | Table format for analytics |
-| 06 | [DynamoDB](lessons/06-dynamodb.md) | NoSQL state store |
-| 07 | [Prometheus](lessons/07-prometheus.md) | Metrics collection |
-| 08 | [Grafana](lessons/08-grafana.md) | Visualization |
-| 09 | [Kafka UI](lessons/09-kafka-ui.md) | Kafka management |
-| 10 | [Python Producer](lessons/10-python-producer.md) | Event generation |
-| 11 | [Putting It Together](lessons/11-putting-it-together.md) | Architecture recap |
+| 1-01 | [Introduction](lessons/1-01-introduction.md) | Overview and architecture |
+| 1-02 | [Kafka](lessons/1-02-kafka.md) | Event streaming fundamentals |
+| 1-03 | [Schema Registry](lessons/1-03-schema-registry.md) | Schema management |
+| 1-04 | [Kafka UI](lessons/1-04-kafka-ui.md) | Inspect topics, messages, and consumers |
+| 1-05 | [Flink](lessons/1-05-flink.md) | Stream processing and stateful operators |
+| 1-06 | [MinIO](lessons/1-06-minio.md) | S3-compatible object storage |
+| 1-07 | [Iceberg](lessons/1-07-iceberg.md) | Table format for analytics on object storage |
+| 1-08 | [DynamoDB](lessons/1-08-dynamodb.md) | NoSQL serving layer for per-customer state |
+| 1-09 | [Python Producer](lessons/1-09-python-producer.md) | Event generation into Kafka |
+| 1-10 | [Putting It Together](lessons/1-10-putting-it-together.md) | End-to-end pipeline recap |
+
+### Track 2 – Monitoring & Observability
+
+Once you are comfortable with Track 1, add monitoring and dashboards with Track 2.
+
+| # | Lesson | Topic |
+|---|--------|-------|
+| 2-01 | [Prometheus](lessons/2-01-prometheus.md) | Metrics collection |
+| 2-02 | [Grafana](lessons/2-02-grafana.md) | Dashboards and visualization |
 
 ## Project Structure
 
